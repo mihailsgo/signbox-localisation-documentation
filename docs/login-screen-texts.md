@@ -1,5 +1,10 @@
 # Login screen texts
 
+> **Scope: External portal only.** The Internal portal uses a plain Keycloak with
+> no customized theme in this repository, so it has no editable login-screen texts
+> (and no Terms/Privacy pages). Everything below applies to the **signer-facing
+> External portal**.
+
 This layer covers the **authentication page** the signer sees *before* the
 portal: the "Verify Identity" screen, the names of the sign-in methods (Smart-ID,
 Mobile-ID, ID-card / E-ID, SMS, Evrotrust, BankID, etc.), their popups and error

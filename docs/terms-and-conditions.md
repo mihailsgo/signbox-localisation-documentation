@@ -10,6 +10,10 @@ Conditions (and the Privacy Policy) are **standalone HTML pages**, separate from
 both the portal `translation.json` files and the Keycloak message files. You edit
 the HTML directly.
 
+> **Scope: External portal only.** These pages belong to the External portal's
+> login (Keycloak) layer. The Internal portal uses a plain Keycloak with no custom
+> theme in this repository, so it has no Terms/Privacy pages to edit here.
+
 ## Where it lives
 
 ```

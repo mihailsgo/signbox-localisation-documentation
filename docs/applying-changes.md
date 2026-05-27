@@ -8,10 +8,12 @@ container.
 ## The workflow
 
 1. **Edit** the relevant file(s) in `trustlynx-signbox-delivery`:
-   - Portal UI → `roles/docker_compose_external_portal/files/locales/<lang>/translation.json`
+   - Internal portal UI → `roles/docker_compose_internal_portal/files/locales/<lang>.json`
+     (and `internal_portal.ui_languages` in your variables file).
+   - External portal UI → `roles/docker_compose_external_portal/files/locales/<lang>/translation.json`
      (and `external_portal.ui_languages` in your variables file).
-   - Login screen → `roles/docker_compose_ext_portal_keycloak/templates/messages/messages_<lang>.properties.j2`.
-   - Terms / Privacy → `roles/docker_compose_ext_portal_keycloak/templates/terms.html.j2` / `privacy.html.j2`.
+   - External login screen → `roles/docker_compose_ext_portal_keycloak/templates/messages/messages_<lang>.properties.j2`.
+   - External Terms / Privacy → `roles/docker_compose_ext_portal_keycloak/templates/terms.html.j2` / `privacy.html.j2`.
 2. **Commit** the change in the deployment repository (recommended — keep the repo
    as the source of truth).
 3. **Run the playbook** against your instance:
@@ -30,12 +32,15 @@ The `playbooks/signbox.yml` playbook runs the `docker_compose_signbox` role,
 which loops over `docker_compose_services_to_apply` and applies each service
 role. For text changes the relevant roles are:
 
-- `docker_compose_external_portal` — copies the `locales/` folder to the host,
-  regenerates `config.js` / `supportedLngs.js`, and **restarts the
+- `docker_compose_internal_portal` — copies the internal `locales/` folder to the
+  host, regenerates the `env` file, and **restarts the `signbox-internal-portal`
+  container**.
+- `docker_compose_external_portal` — copies the external `locales/` folder to the
+  host, regenerates `config.js` / `supportedLngs.js`, and **restarts the
   `signbox-external-portal` container**.
 - `docker_compose_ext_portal_keycloak` — renders all `messages_*.properties`,
   `terms.html`, `privacy.html` and `theme.properties` into the Keycloak theme,
-  and **restarts the Keycloak container**.
+  and **restarts the (External portal) Keycloak container**.
 
 Restarts happen through Ansible **handlers**, so a container is only restarted
 when one of its files actually changed.
@@ -49,8 +54,9 @@ roles before running:
 
 ```yaml
 docker_compose_services_to_apply:
-  - docker_compose_ext_portal_keycloak
-  - docker_compose_external_portal
+  - docker_compose_internal_portal      # only if you changed internal portal texts
+  - docker_compose_ext_portal_keycloak  # external login texts / Terms / Privacy
+  - docker_compose_external_portal       # external portal UI texts
 ```
 
 Restore the full list afterwards so future full deployments still cover every
